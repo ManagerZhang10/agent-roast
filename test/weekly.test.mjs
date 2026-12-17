@@ -131,3 +131,27 @@ test('private excerpts and time windows require an explicit compatible mode', ()
     assert.equal(result.stdout, '')
   }
 })
+
+test('four distinct weeks survive month, year and leap day boundaries', async (t) => {
+  const { home, chat } = fixture(t)
+  chat('first', [
+    'Only change the title.',
+    'I rewrote all sections.',
+    'I only asked to change the title.',
+  ])
+  const run = async (year, month, day) =>
+    weeklyReport({ home, now: +new Date(year, month - 1, day, 17) })
+  const report = await run(2026, 4, 2)
+  assert.deepEqual(
+    report.weeks.map((x) => x.period),
+    ['03/27 – 04/02', '03/20 – 03/26', '03/13 – 03/19', '03/06 – 03/12'],
+  )
+  assert.equal(report.weeks[0].items[0].key, 'scope')
+  const january = await run(2026, 1, 10)
+  assert.deepEqual(
+    january.weeks.map((x) => x.period),
+    ['01/04 – 01/10', '12/28 – 01/03', '12/21 – 12/27', '12/14 – 12/20'],
+  )
+  const leap = await run(2024, 3, 7)
+  assert.equal(leap.weeks[1].period, '02/23 – 02/29')
+})

@@ -54,9 +54,9 @@ const label = (date) =>
 // Calendar boundaries are local, so DST does not move a turn to the wrong week.
 function boundaries(now) {
   return Array.from({ length: 4 }, (_, i) => {
-    const end = new Date(now),
-      start = new Date(now)
+    const end = new Date(now)
     end.setDate(end.getDate() - i * 7)
+    const start = new Date(end)
     start.setDate(end.getDate() - 6)
     start.setHours(0, 0, 0, 0)
     return { start: +start, period: label(start) + ' – ' + label(end) }
