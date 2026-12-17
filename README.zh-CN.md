@@ -4,16 +4,18 @@
 
 [打开中文互动演示](https://managerzhang10.github.io/agent-roast/weekly-zh.html) · [English](README.md) · [下载最新版](https://github.com/ManagerZhang10/agent-roast/releases/latest)
 
-[![一位周报撰写者的虚构客服周报](docs/weekly-zh.png)](https://managerzhang10.github.io/agent-roast/weekly-zh.html)
+[![周报改稿现场，漏掉一个交付版本，折线就把涨跌画反了](docs/weekly-zh.png)](https://managerzhang10.github.io/agent-roast/weekly-zh.html)
 
-## 体验四周的红黑榜
+## 从一次改图开始
 
-演示讲的是一位每周写团队周报的虚构同事。上周六积压了 42 单，再前一周是 16 单。怎么把这条记录变成主管能拿来排班的建议？点开红榜看写法，再到黑榜看看助手怎么把“计划上线”写成了“已上线”。
+“我记得退步了，怎么图上还涨了？” 折线漏了上周交付版。把它补回去，同一个本周结果，从上升变成下降。再点开 [截图被裁掉的对比列](https://managerzhang10.github.io/agent-roast/weekly-zh.html#crop)，看看助手为什么坚持说表里有，读者却看不到。
+
+四期、16 个片段，取材于真实的周报改稿过程。对话重新措辞，项目、身份、日期和内部链接已移除，分数用示意值。演示案例由人工选编，运行时不读取历史。每个片段都附一条下次能说的话和一条可以交给助手的规则。
 
 安装 Node.js 22 或更新版本，在临时目录运行命令，打开生成的 `weekly.html`。
 
 ```sh
-npx -y github:ManagerZhang10/agent-roast#v0.3.0 --demo --weekly --zh --html weekly.html
+npx -y github:ManagerZhang10/agent-roast#v0.3.1 --demo --weekly --zh --html weekly.html
 ```
 
 - **看自己的记录**。去掉 `--demo` 后，程序按本地自然日回看截至今天的连续四个七天。默认周报显示规则说明、助手名称、日期和命中次数，省略对话原文。
@@ -29,7 +31,7 @@ npx -y github:ManagerZhang10/agent-roast#v0.3.0 --demo --weekly --zh --html week
 去掉 `--weekly` 就能查看纠正信号、活动时间和响应统计。加 `--demo` 可切换为合成的月度示例。
 
 ```sh
-npx -y github:ManagerZhang10/agent-roast#v0.3.0 --zh --html roast.html
+npx -y github:ManagerZhang10/agent-roast#v0.3.1 --zh --html roast.html
 ```
 
 ### 给助手一条协作建议

@@ -4,19 +4,21 @@
 
 [Open the interactive demo](https://managerzhang10.github.io/agent-roast/) · [中文说明](README.zh-CN.md) · [Download a release](https://github.com/ManagerZhang10/agent-roast/releases/latest)
 
-[![Four fictional exchanges from a customer support writer's weekly report](docs/weekly.png)](https://managerzhang10.github.io/agent-roast/)
+[![How a missing release reversed the trend in a weekly report](docs/weekly.png)](https://managerzhang10.github.io/agent-roast/)
 
 ## Try the weekly review
 
-The demo follows a fictional team coordinator who writes a report every week. One Saturday the ticket backlog jumps from 16 to 42. What should the support lead do? Open the first **Win** to see the decision brief, then try **Friction** to catch a Friday target that became a launch claim.
+“I remember a drop. Why is the line going up?” A chart skipped last week’s release. Restoring it turned a gain into a loss without changing this week’s score. Then try [the missing columns](https://managerzhang10.github.io/agent-roast/weekly.html#crop). The agent could see them in the source table. The screenshot in the report had cut them off.
+
+Four issues retell 16 moments from real weekly report edits. The dialogue is rewritten, identifying details and links are removed, and scores are illustrative. The demo uses handpicked scenes and reads no logs. Each one has a phrase to try and a rule you can save as a Skill.
 
 Run this in a scratch directory with Node.js 22+ and npm. Open `weekly.html` locally.
 
 ```sh
-npx -y github:ManagerZhang10/agent-roast#v0.3.0 --weekly --demo --html weekly.html
+npx -y github:ManagerZhang10/agent-roast#v0.3.1 --weekly --demo --html weekly.html
 ```
 
-- **Try your own history.** Remove `--demo`. The weekly report covers four seven-day windows ending today, by local calendar date. The standard weekly HTML uses generic descriptions, client names, dates and match counts. Only the fictional demo contains sample dialogue by default.
+- **Try your own history.** Remove `--demo`. The weekly report covers four seven-day windows ending today, by local calendar date. The standard weekly HTML uses generic descriptions, client names, dates and match counts. Only the built-in demo contains sample dialogue by default.
 - **Inspect private excerpts.** Add `--excerpts` only to a local `--weekly --html FILE` run. The first 180 characters of matched messages can appear inside that HTML, including sensitive details. Hiding a quote leaves it in the file. Keep the file private.
 - **Take one action.** Switch between what to say and what the agent should do. Choose a win and a source of friction. Download a checklist, copy a prompt or review a Skill ZIP. The PNG and these exports use built-in guidance, never the conversation text. The card also includes the week range.
 - **Check the interpretation.** [Bilingual rules](src/weekly.mjs) look for a reader and decision, a format example, a check or an unknown followed by approval, a late audience cue, terse rejection, a corrected status or a repeated boundary. Each category shows its most recent match. Empty slots stay empty. A phrase can be misleading. Use the optional review prompt with your own agent to inspect context.
@@ -29,7 +31,7 @@ The first package download uses the network. The CLI runs locally, needs no API 
 Leave off `--weekly` to see correction signals, activity and response times. The [original demo](docs/demo.html) uses a synthetic month.
 
 ```sh
-npx -y github:ManagerZhang10/agent-roast#v0.3.0 --html roast.html
+npx -y github:ManagerZhang10/agent-roast#v0.3.1 --html roast.html
 ```
 
 ### Try a coaching rule

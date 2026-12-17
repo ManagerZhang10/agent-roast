@@ -42,7 +42,7 @@ function fixture(t) {
   }
   return { home, chat }
 }
-test('four fictional weeks cover both roles and both outcomes in both languages', () => {
+test('four adapted issues cover both roles and both outcomes in both languages', () => {
   for (const zh of [false, true]) {
     const actual = JSON.parse(
       execFileSync(process.execPath, [cli, '--weekly', '--demo', '--json', ...(zh ? ['--zh'] : [])], {
@@ -60,8 +60,26 @@ test('four fictional weeks cover both roles and both outcomes in both languages'
         assert.ok(entry.lines.length >= 3 && entry.habit && entry.rule && entry.say && entry.check)
     }
     const page = weeklyPage(actual, zh)
-    assert.match(page, /42/)
-    assert.ok(page.includes(zh ? '虚构周报示例' : 'FICTIONAL DEMO'))
+    const items = actual.weeks.flatMap((w) => w.items)
+    assert.equal(new Set(items.map((it) => it.key)).size, items.length)
+    assert.deepEqual(
+      items.map((it) => it.key),
+      writerDemo(!zh).weeks.flatMap((w) => w.items.map((it) => it.key)),
+    )
+    assert.ok(items.every((it) => /^[a-z-]+$/.test(it.key)))
+    assert.doesNotMatch(
+      JSON.stringify(actual),
+      /https?:|@[a-z0-9._+-]+\.[a-z]+|\d{4}[-/]\d\d[-/]\d\d|\/(Users|home)\//i,
+    )
+    assert.ok(page.includes(zh ? '周报改稿 · 脱敏改编' : 'ADAPTED DEMO'))
+    for (const item of items) {
+      const exports = [weeklySkill([item], zh), practice([item], zh)].join('\n')
+      for (const l of item.lines) {
+        assert.ok(['draft', 'revision', 'note', 'agent', 'you'].includes(l.speaker))
+        assert.ok(l.text && !exports.includes(l.text))
+        if (l.text.includes('%')) assert.ok(item.source)
+      }
+    }
     assert.doesNotThrow(() => new Function(page.split('<script>')[1].split('</script>')[0]))
   }
 })

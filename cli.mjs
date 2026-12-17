@@ -34,7 +34,7 @@ async function main() {
   --weekly           Four rolling weeks with wins, friction, practice and Skills.
   --excerpts         Include private conversation snippets in local weekly HTML only.
   --prompt           Print a copyable prompt based on up to two observed habits.
-  --demo             Synthetic examples only. No log access.
+  --demo             Built-in examples. No log access.
   --home DIR         Use a different home directory for both agents.
   --codex DIR        Override the Codex sessions directory.
   --claude DIR       Override the Claude projects directory.
