@@ -11,3 +11,7 @@ coverage/
 !docs/demo.html
 .agents/
 .claude/
+!docs/weekly.html
+!docs/weekly-zh.html
+!docs/weekly.png
+!docs/weekly-zh.png

@@ -1,22 +1,38 @@
-# Agent Roast · 你有多常在纠正 AI？
+# Agent Roast · 每周协作红黑榜
 
-[English](README.md) · [下载演示报告](https://github.com/ManagerZhang10/agent-roast/releases/latest/download/agent-roast-demo.html)
+每周回看一次自己和 Agent 的配合。选一个值得保留的做法，再找一个可以改进的地方。把行动做成自己的练习单，也能给助手生成一份短 Skill。
 
-输入一条命令，从 Claude Code 和 Codex 的本机会话里找出“还是不行”“我只让你改这里”“再试一次”等信号。选一两项这周想改的习惯，直接复制提示词或下载一个小 Skill，交给助手执行。统计结果也能保存为分享卡。
+[打开中文互动演示](https://managerzhang10.github.io/agent-roast/weekly-zh.html) · [English](README.md) · [下载最新版](https://github.com/ManagerZhang10/agent-roast/releases/latest)
 
-![合成演示数据](docs/demo.png)
+[![一位周报撰写者的虚构客服周报](docs/weekly-zh.png)](https://managerzhang10.github.io/agent-roast/weekly-zh.html)
 
-## 快速体验
+## 体验四周的红黑榜
 
-装好 Node.js 22 或更新版本，在一个临时目录运行下面的命令，打开生成的 `roast.html`。
+演示讲的是一位每周写团队周报的虚构同事。上周六积压了 42 单，再前一周是 16 单。怎么把这条记录变成主管能拿来排班的建议？点开红榜看写法，再到黑榜看看助手怎么把“计划上线”写成了“已上线”。
+
+安装 Node.js 22 或更新版本，在临时目录运行命令，打开生成的 `weekly.html`。
 
 ```sh
-npx -y github:ManagerZhang10/agent-roast#v0.2.0 --zh --html roast.html
+npx -y github:ManagerZhang10/agent-roast#v0.3.0 --demo --weekly --zh --html weekly.html
 ```
 
-想先看效果就加 `--demo`，仅使用合成样例。首次下载工具需要联网。运行时只用 Node 内置模块，在本地分析，不调用模型、不上传会话。分享卡只显示汇总数字和简短点评。
+- **看自己的记录**。去掉 `--demo` 后，程序按本地自然日回看截至今天的连续四个七天。默认周报显示规则说明、助手名称、日期和命中次数，省略对话原文。
+- **核对现场**。只有本地运行 `--weekly --html 文件名` 时可以追加 `--excerpts`。它会把相关发言开头最多 180 个字符写入 HTML，可能包含敏感信息。即使点击“隐藏摘录”，原文仍在文件中，请勿分享。
+- **带走行动**。选择一个红榜做法和一条黑榜提醒。切换“我下次这样说”和“让 Agent 主动做”，可以下载练习单、复制提示词、下载 Skill。周卡只展示周期和内置建议，导出文件均不附带对话原文。
+- **复核原因**。[中英文规则](src/weekly.mjs)寻找明确读者和决策、提供样例、核算后得到认可、保留未知项后得到认可、后补读者、简短否定、完成状态被纠正、重申边界等线索。每类只展示最近一次命中。没有证据就留空。可把复盘提示词交给自己的助手进一步看上下文。
+- **命令行**。`--weekly --prompt` 输出最近一周的至多两条建议，`--weekly --json` 输出四周结果且不含私人摘录。`--weekly` 使用固定周期，不与 `--days` 合用。
 
-## 把复盘变成下次行动
+首次下载工具需要联网。程序只用 Node 内置模块，在本机分析 Claude Code 和 Codex 的记录，不调用模型，不上传日志，也不自动安装 Skill。
+
+## 原版活动报告
+
+去掉 `--weekly` 就能查看纠正信号、活动时间和响应统计。加 `--demo` 可切换为合成的月度示例。
+
+```sh
+npx -y github:ManagerZhang10/agent-roast#v0.3.0 --zh --html roast.html
+```
+
+### 给助手一条协作建议
 
 1. 选待办。看板会找八类信号，包括多会话切回、重复提交、答复后重问、反复查进度、重申边界、返工、笼统反馈和要求简化。未命中时会标为“预防”。展开任意一项可看示例和一周后的复盘方法。
 2. 选提醒方式。“默默执行”让 Agent 直接按规则做事。“轻声提醒”允许同一件事最多提醒一次。可以复制到当前对话，也可以下载 ZIP，检查 `agent-roast-coach/SKILL.md` 后自行安装。导出内容只含所选规则，不附带个人统计或聊天内容。
@@ -29,6 +45,7 @@ npx -y github:ManagerZhang10/agent-roast#v0.2.0 --zh --html roast.html
 ```sh
 git clone https://github.com/ManagerZhang10/agent-roast.git
 cd agent-roast
+node cli.mjs --demo --weekly --zh --html weekly.html
 node cli.mjs --demo --zh --html demo.html
 node cli.mjs --days 30 --zh --html month.html
 node cli.mjs --days 7 --zh --prompt
@@ -36,7 +53,7 @@ node cli.mjs --days 7 --json
 npm test
 ```
 
-默认回看最近 7 × 24 小时。`--days` 可设为 1 到 3660。已有的 HTML 文件需要显式加 `--force` 才会被覆盖。`--prompt` 仅输出命中次数最多的至多两项规则，未命中时不生成指令。`--zh` 切换报告和提示词语言，识别规则始终支持中英文。
+原版活动报告默认回看最近 7 × 24 小时。`--days` 可设为 1 到 3660。已有的 HTML 文件需要显式加 `--force` 才会被覆盖。`--prompt` 仅输出命中次数最多的至多两项规则，未命中时不生成指令。`--zh` 切换报告和提示词语言，识别规则始终支持中英文。
 
 ## 怎样理解报告
 

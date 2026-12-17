@@ -1,6 +1,6 @@
 {
   "name": "@managerzhang10/agent-roast",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "bin": {
     "agent-roast": "./cli.mjs"
@@ -10,7 +10,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "demo": "node cli.mjs --demo --html docs/demo.html --force"
+    "demo": "node cli.mjs --demo --html docs/demo.html --force && node cli.mjs --demo --weekly --html docs/weekly.html --force && node cli.mjs --demo --weekly --zh --html docs/weekly-zh.html --force"
   },
   "files": [
     "cli.mjs",
@@ -20,7 +20,7 @@
   ],
   "license": "MIT",
   "repository": "github:ManagerZhang10/agent-roast",
-  "description": "Review Claude Code and Codex interactions locally. Turn collaboration habits into a short prompt or a reusable Skill.",
+  "description": "Local collaboration reviews for Codex and Claude Code. Turn weekly wins and friction into a practice plan and an agent Skill.",
   "keywords": [
     "codex",
     "claude-code",

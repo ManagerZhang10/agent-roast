@@ -16,5 +16,5 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
       - run: npm run demo
-      - run: git diff --exit-code -- docs/demo.html
+      - run: git diff --exit-code -- docs/demo.html docs/weekly.html docs/weekly-zh.html
       - run: npm pack --dry-run
