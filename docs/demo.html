@@ -23,6 +23,49 @@ details{margin-top:18px;border-top:1px solid #cfc6b9;padding:16px 0}summary{curs
 footer{padding-top:10px}
 @media(max-width:720px){main{padding:18px 15px}.grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr 84px}.big{display:block}.big p{font-size:14px}.metrics{grid-template-columns:1fr 1fr;gap:10px 0}.metrics div{padding:0 15px}.metrics div:nth-child(3){border:0}.meta{display:none}.line span{width:128px}article{padding:16px}.robot{align-self:start}header b{font-size:20px}}
 @media print{button{display:none}article,.metrics{break-inside:avoid}*{print-color-adjust:exact}}
+
+#coach{--accent:var(--blue,#bd451e);--thin:var(--line,#e5dcd0);--soft:var(--sub,#71675d);display:grid;grid-template-columns:1.08fr 1fr;gap:0 28px;border:1px solid var(--thin);background:#fff;border-radius:18px;padding:22px 24px 0;margin:18px 0;color:var(--ink,#282229);font-size:14px;line-height:1.5}
+#coach .coach-top,#coach .buttons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#coach .coach-top{min-height:34px}
+#coach .coach-count{font-size:12px;color:var(--accent);background:var(--paper,#fff4ec);padding:4px 10px;border-radius:15px;font-weight:600}
+#coach h2{letter-spacing:-.025em;font-size:19px;margin:0;font-weight:720}
+#coach .task{padding:12px 0 10px;border-bottom:1px solid var(--thin)}
+#coach .task label{cursor:pointer;font-size:15px;font-weight:650;display:flex;align-items:baseline;gap:9px}
+#coach input{margin:0;width:17px;height:17px;accent-color:var(--accent);flex:none;align-self:flex-start;transform:translateY(3px);cursor:pointer}
+#coach .proof,#coach .helper,#coach details p{font-size:13px;color:var(--soft);line-height:1.6;margin:4px 0 0}
+#coach .proof,#coach .task details{margin-left:26px}
+#coach details{margin:0;padding:0;border:0}
+#coach details summary{cursor:pointer;color:var(--accent);font-size:12px;font-weight:550;width:fit-content;margin-top:4px}
+#coach .task summary{color:var(--soft)}
+#coach .more>summary{font-size:13px;margin-top:12px}
+#coach .task i{display:inline-block;font:600 11px system-ui;border-radius:5px;background:#fff0d7;color:#965019;padding:2px 5px;vertical-align:2px;margin-left:4px}
+#coach .coach-left,#coach .coach-right{min-width:0}
+#coach .coach-right{background:var(--tint,#fff4e1);border-radius:13px;padding:17px 19px;align-self:start;overflow-wrap:anywhere}
+#coach .voice{display:flex;border-radius:9px;background:#0000000b;padding:3px}
+#coach button{font:600 13px/1.5 system-ui;border-radius:9px;background:var(--accent);color:white;padding:10px 16px;border:1px solid transparent}
+#coach button:disabled{opacity:.45;cursor:default}
+#coach button:enabled:hover,#coach summary:hover{filter:brightness(.85)}
+#coach .voice button{background:transparent;color:var(--soft);font-size:12px;padding:4px 9px;border-radius:7px}
+#coach .voice button[aria-pressed=true]{background:white;color:var(--ink,#282229);box-shadow:0 1px 4px #2221}
+#coach .preview{white-space:pre-wrap;margin:14px 0 18px;font-size:14px;line-height:1.8;user-select:text}
+#coach .buttons{justify-content:start;gap:9px}
+#coach .buttons button{flex:1}
+#coach .buttons .save-coach{background:#fff;color:var(--ink,#282229);border-color:#0002}
+#coach .helper{margin-top:10px;font-size:12px}
+#coach .review{grid-column:1/-1;border-top:1px solid var(--thin);padding:13px 0;margin-top:17px}
+#coach .review summary{font-size:14px;margin:0}
+#coach .review .voice{width:fit-content;max-width:100%;flex-wrap:wrap;gap:3px;margin:11px 0}
+#coach .review-text{white-space:pre-wrap;line-height:1.8;margin-bottom:12px;max-width:830px}
+#coach .review-status{color:var(--soft);font-size:12px;margin:0 8px}
+#coach .control-check{background:var(--paper,#f7f7f3);border-radius:10px;padding:12px 15px;margin:12px 0;font-size:13px;line-height:1.65}
+#coach .control-check b{display:block;margin-bottom:2px}
+#coach .sources{grid-column:1/-1;border-top:1px solid var(--thin);margin-top:0;padding:11px 0}
+#coach .sources>summary{color:var(--soft);margin:0}
+#coach .sources p{margin:8px 0}
+@media(max-width:840px){#coach{grid-template-columns:1fr;padding:16px 16px 0;gap:17px}#coach .sources,#coach .review{margin-top:0}#coach .review{padding-bottom:0}}
+@media(max-width:500px){#coach{padding:13px 12px 0;gap:14px}#coach .coach-right{padding:13px}#coach h2{font-size:17px}#coach .buttons button{padding:10px 6px;min-width:90px}#coach .task label{font-size:14px}#coach .voice button{padding:4px 6px}#coach .preview{line-height:1.65}}
+@media print{#coach .buttons,#coach .voice,#coach .helper{display:none}}
+
 </style><main><header><b>Agent Roast<i>✷</i></b><div class="flex"><span class="meta">DEMO · 30 days / local</span><button id="card">Save share card ↓</button></div></header>
 <div class="hero"><div><h1>You asked for one thing.</h1><div class="big"><strong>15.8%</strong><p><b>75 of 475 follow-ups</b> looked like a correction or retry.</p></div></div><svg viewBox="0 0 210 164" aria-hidden="true" class="robot">
 <g stroke="#241f20" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
@@ -35,13 +78,14 @@ footer{padding-top:10px}
 <path d="M59 71l25 9m53-9-25 9"/><path d="M74 78v9m47-9v9" stroke-width="9"/>
 <path d="M83 121h29m-15-5v10"/></g></g></svg></div>
 <section class="metrics"><div><b>539</b><span>Human prompts</span></div><div><b>64</b><span>Sessions</span></div><div><b>20h 05m</b><span>Prompt activity ≈</span></div><div><b>10h 19m</b><span>Response window ≈</span></div></section>
+<section id="coach"></section>
 <section class="grid">
 <article><h3>01 / Why you stepped in</h3>
 <div class="line"><span>Scope drift</span><div class="track"><i style="width:100%"></i></div><b>27</b></div><div class="line"><span>Still broken</span><div class="track"><i style="width:81.48148148148148%"></i></div><b>22</b></div><div class="line"><span>Repeated request</span><div class="track"><i style="width:48.148148148148145%"></i></div><b>13</b></div><div class="line"><span>Misunderstood</span><div class="track"><i style="width:29.62962962962963%"></i></div><b>8</b></div><div class="line"><span>Do it again</span><div class="track"><i style="width:18.51851851851852%"></i></div><b>5</b></div></article>
 <article><h3>02 / Signals by agent</h3>
 <div class="agent flex"><div><b>Codex</b><div class="muted">51 / 305 follow-ups</div></div><em>16.7%</em></div><div class="agent flex"><div><b>Claude Code</b><div class="muted">24 / 170 follow-ups</div></div><em>14.1%</em></div>
 <p class="muted">Different tasks and histories can skew the comparison.</p></article>
-<article class="gold"><h3>03 / Try in AGENTS.md</h3><b>Scope drift</b><p>Before editing, list the requested changes. Leave unrelated files and behavior alone.</p></article>
+<article class="gold"><h3>03 / One change to try</h3><b>Scope drift</b><p>Before editing, list the requested changes. Leave unrelated files and behavior alone.</p></article>
 <article><h3>04 / Prompts by local hour</h3><div class="chart"><i title="0h · 40" style="height:48.78048780487805%;"></i><i title="1h · 0" style="height:0%;"></i><i title="2h · 0" style="height:0%;"></i><i title="3h · 0" style="height:0%;"></i><i title="4h · 0" style="height:0%;"></i><i title="5h · 0" style="height:0%;"></i><i title="6h · 0" style="height:0%;"></i><i title="7h · 0" style="height:0%;"></i><i title="8h · 21" style="height:25.609756097560975%;"></i><i title="9h · 38" style="height:46.34146341463415%;"></i><i title="10h · 24" style="height:29.26829268292683%;"></i><i title="11h · 25" style="height:30.48780487804878%;"></i><i title="12h · 29" style="height:35.36585365853659%;"></i><i title="13h · 42" style="height:51.21951219512195%;"></i><i title="14h · 55" style="height:67.07317073170732%;"></i><i title="15h · 32" style="height:39.02439024390244%;"></i><i title="16h · 82" style="height:100%;background:#f3522d"></i><i title="17h · 27" style="height:32.926829268292686%;"></i><i title="18h · 39" style="height:47.5609756097561%;"></i><i title="19h · 19" style="height:23.170731707317074%;"></i><i title="20h · 0" style="height:0%;"></i><i title="21h · 42" style="height:51.21951219512195%;"></i><i title="22h · 8" style="height:9.75609756097561%;"></i><i title="23h · 16" style="height:19.51219512195122%;"></i></div><div class="flex muted"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div></article>
 </section>
 <details><summary>Most corrections by session · methodology</summary>
@@ -50,6 +94,449 @@ footer{padding-top:10px}
 <p>539 / 539 turns timed · 64 files · 0 excluded · 0 unreadable · 0 malformed · 0 oversized</p></details>
 <footer>Synthetic demo · Heuristic signals. No conversation text in this report. · github.com/ManagerZhang10/agent-roast</footer>
 <script>
+function plan(c, zh = false, personal = false) {
+  const t = (en, cn) => (zh ? cn : en)
+  const pct = (a, b) => (b ? ((100 * a) / b).toFixed(1) + '%' : '—')
+  const rows = []
+  function add(id, count, title, evidence, rule, example, review) {
+    rows.push({ id, count, title, evidence, rule, example, review })
+  }
+  const comparison =
+    c.prior?.returns && c.returns && c.prior.returns >= 20
+      ? t(
+          ` Previous period: ${pct(c.prior.busy, c.prior.returns)}.`,
+          `上一周期为 ${pct(c.prior.busy, c.prior.returns)}。`,
+        )
+      : ''
+  add(
+    'resume',
+    c.busy,
+    t('Pick up from the last decision', '切回任务，先找上次的决定'),
+    c.returns
+      ? t(
+          `On ${c.busy} of ${c.returns} returns after 5–120 min, you messaged 3+ other threads in between. ${pct(c.busy, c.returns)}.${comparison}`,
+          `间隔 5 分钟到 2 小时的 ${c.returns} 次回访中，${c.busy} 次中途在至少 3 个其他会话发过消息，占 ${pct(c.busy, c.returns)}。${comparison}`,
+        )
+      : t('No 5–120 minute returns in this view.', '这个范围内没有间隔 5 分钟到 2 小时的回访。'),
+    t(
+      'When I resume with “continue” or ask where we left off, recap the last decision and next step in one line. Never invent a missing decision or treat a status check as permission to act.',
+      '我说「继续」时，先用一句话接上上次决定和下一步。找不到决定就直说。只问进度时只汇报。',
+    ),
+    t(
+      '“Keep the approved layout. I’ll finish the mobile check next.”',
+      '“上次定了保留原排版，下一步只检查手机端。”',
+    ),
+    t(
+      `${c.afterBusy} of those returns used an explicit recap phrase. Track how often you still have to ask where things stood.`,
+      `这类回访中有 ${c.afterBusy} 次明确提到忘了或需要回顾。下周看有多少次仍需追问上次的决定。`,
+    ),
+  )
+  add(
+    'duplicate',
+    c.resubmits,
+    t('Check the first run before resending', '重发指令前，先查上一轮状态'),
+    t(
+      `${c.resubmits} adjacent repeats within 10 min had no final text in between. ${c.fast} came within 20s. Retries may be automatic.`,
+      `${c.resubmits} 次相邻重发间隔不超过 10 分钟，中间没看到最终文字回复。其中 ${c.fast} 次不到 20 秒，可能是客户端重发。`,
+    ),
+    t(
+      'If I resend a request before a result, check the first run. Report its state without duplicating a submission or charge. Ask before a risky retry if uncertain.',
+      '没见结果又收到同一指令，先查并说明执行状态，避免重复提交或扣费。状态不明且重试有风险时先问我。',
+    ),
+    t(
+      '“The upload is still running. I’ll keep this one.”',
+      '“上一次上传还在进行，这次沿用同一个任务。”',
+    ),
+    t(
+      'Check whether any repeat triggered a second submission.',
+      '下周回看重发的指令，有没有产生第二份任务。',
+    ),
+  )
+  add(
+    'recall',
+    c.priorAnswer,
+    t('Ask what changed since the answer', '再问同一题，点出还缺哪一块'),
+    t(
+      `${c.priorAnswer} of ${c.checks} eligible follow-up questions repeated a recent question with a recorded reply. Paraphrases may be missed.`,
+      `${c.checks} 条候选追问里，${c.priorAnswer} 条与近期有答复的问题字面一致。换种问法可能漏掉。`,
+    ),
+    t(
+      'If the same question already has a clear answer and nothing changed, restate it briefly and give its basis. Recheck new conditions or verification requests. Rephrase unclear answers.',
+      '我重复问已答清的问题，条件没变就简述结论和依据。条件变了或我要求复核就重查，没讲清就换个例子。',
+    ),
+    t(
+      '“The limit is per project. Two repositories in one project share it.”',
+      '“额度按项目算。同一项目里的两个仓库共用一份额度。”',
+    ),
+    t(
+      'Review repeats for missing evidence or unclear explanations.',
+      '下周挑一次重问，看上次漏了依据，还是解释不够清楚。',
+    ),
+  )
+  add(
+    'verify',
+    c.retry,
+    t('Give one failing example before a retry', '要求重做时，先给一个失败例子'),
+    t(
+      `${c.retry} follow-ups asked to redo work or said it still failed. Normal iteration can count too.`,
+      `${c.retry} 条消息提到重做或仍未解决，正常迭代也可能命中。`,
+    ),
+    t(
+      'When a fix still fails, use the failing case as a test. After the change report the actual result or what remains unverified.',
+      '我说「还是不行」时，把失败场景变成验收用例，修改后用原例复测，讲清实测结果或没测到的部分。',
+    ),
+    t(
+      '“I’ll retest the empty cart on the same screen size.”',
+      '“我会用相同屏幕宽度，再测一次空购物车。”',
+    ),
+    t('Check how many retries ended with an actual retest.', '下周看有多少次重做附了原例复测结果。'),
+  )
+  add(
+    'scope',
+    c.scope,
+    t('Name what must stay untouched', '开工前说清只改哪一处'),
+    t(
+      `${c.scope} follow-ups restated scope or reminded the agent of a constraint.`,
+      `${c.scope} 条后续消息重申了范围或提醒助手遵守约束。`,
+    ),
+    t(
+      'If I narrow scope, state what changes and what stays fixed in one line. Do only that and flag conflicts before expanding.',
+      '我限定范围时，用一句话写清改什么、保留什么。只改指定部分，有冲突再问。',
+    ),
+    t('“I’ll update the captions and preserve the audio and cuts.”', '“只改字幕，保留配音和剪辑。”'),
+    t('Count how often you need to restate the same boundary.', '下周看同一任务里还要重申几次边界。'),
+  )
+  add(
+    'brief',
+    c.simplify,
+    t('Ask for the decision first', '听不懂时，先要结论和例子'),
+    t(
+      `${c.simplify} requests for simpler language. ${c.longThenSimplify} followed a reply of at least 600 characters.`,
+      `${c.simplify} 次提到没看懂或希望简短，其中 ${c.longThenSimplify} 次紧跟至少 600 字符的回答。`,
+    ),
+    t(
+      'When I ask for clarification, lead with the decision and one concrete example. Save the derivation until requested.',
+      '我表示没听懂时，先给一句结论和一个具体例子。需要时再展开推导。',
+    ),
+    t('“Choose A. It fits on your current machine.”', '“选 A。比如现在这台电脑就能跑。”'),
+    t(
+      'Review whether the next turn still asks for simpler language.',
+      '下周看举例后是否还需要再次要求简化。',
+    ),
+  )
+  add(
+    'feedback',
+    c.vague,
+    t('Point out one visible mismatch', '评价“不好”时，指出一处差异'),
+    t(
+      `${c.vague} short negative replies with no specific change in the message.`,
+      `${c.vague} 条简短否定里没有指出具体改动，结合前文可能已经足够。`,
+    ),
+    t(
+      'If my feedback is vague, use any existing criteria. Only if still blocked, ask me to choose between two concrete changes.',
+      '我只说「不太行」时，先沿用已知标准。仍无法判断，再给两个具体改法让我选。',
+    ),
+    t(
+      '“Should I shorten the opening or make the example more concrete?”',
+      '“你想缩短开头，还是换一个更具体的例子？”',
+    ),
+    t('Check whether one clarification was enough.', '下周看能否一次说清修改目标。'),
+  )
+  add(
+    'poll',
+    c.pollRuns,
+    t('Agree on the next checkpoint', '查进度时，约定下个检查点'),
+    t(
+      `${c.pollRuns} back-to-back progress checks within 30 min in ${c.pollSessions} conversations.`,
+      `${c.pollSessions} 个会话里，出现 ${c.pollRuns} 对相隔 30 分钟内的连续进度询问。`,
+    ),
+    t(
+      'When asked for progress, give the last verified milestone, blocker and next checkpoint. Never promise unattended follow-up without a way to deliver it.',
+      '我问进度时，说清实测进展、阻塞点和下个检查点。没有后台通知能力就不要承诺自动回报。',
+    ),
+    t(
+      '“Build passed. Next check is the first test result.”',
+      '“构建已通过，下个检查点是首个测试结果。”',
+    ),
+    t('See if repeated status checks drop next week.', '下周看连续查进度的次数有没有减少。'),
+  )
+  // A preventive option is never represented as an observed mistake.
+  const pinned = personal ? ['resume', 'duplicate', 'recall'] : []
+  const rank = (r) => (pinned.includes(r.id) ? pinned.indexOf(r.id) - 3 : 0)
+  rows.sort((a, b) => rank(a) - rank(b) || b.count - a.count)
+  return rows
+}
+function compose(rows, zh = false, gentle = true) {
+  const t = (en, cn) => (zh ? cn : en)
+  const rules = rows.map((x) => x.rule)
+  if (!rules.length) return ''
+  const opener = t('Use only this conversation.', '只根据当前对话行动。')
+  const tone = gentle
+    ? t(
+        'When helpful, suggest one concrete next step, at most once per issue. Stop if I decline. Never judge my attention.',
+        '有帮助时顺带提醒我一个具体动作，同一件事只提醒一次。我说停就停，别评价我的注意力。',
+      )
+    : t(
+        'Apply quietly. Skip habit reminders and judgments.',
+        '默默执行，不点评我的习惯，也不用额外提醒。',
+      )
+  return [opener, ...rules.map((s, i) => `${i + 1}. ${s}`), tone].join('\n')
+}
+function skill(rows, zh = false, gentle = true) {
+  const labels = rows.map((x) => x.title).join(zh ? '。' : '. ')
+  const description = zh
+    ? `遇到以下情况时按所选规则协助。${labels}。`
+    : `Apply the following collaboration rules when the user encounters the corresponding situations. ${labels}.`
+  return `---\nname: agent-roast-coach\ndescription: ${JSON.stringify(description)}\n---\n\n# ${zh ? '协作提醒' : 'Collaboration coach'}\n\n${compose(rows, zh, gentle)}\n`
+}
+function perspectives(zh = false) {
+  const t = (en, cn) => (zh ? cn : en)
+  return [
+    ['open', t('Explore freely', '自由发现'), ''],
+    ['focus', t('Check selected habits', '核对已选待办'), ''],
+    [
+      'goal',
+      t('Late requirements', '目标与验收'),
+      t(
+        'Compare the initial request with what was eventually accepted. Which criterion emerged late? Distinguish learning from a missing constraint.',
+        '对照最初目标和最后认可的结果，哪条验收要求到后期才出现？区分合理探索和本可提前说明的约束。',
+      ),
+    ],
+    [
+      'drift',
+      t('Lost context', '上下文断点'),
+      t(
+        'Trace a repeated question back to the earlier answer. Was it clear and still applicable? Look for a lost decision, an unanswered detail or a valid new request.',
+        '把一次换说法的追问追溯到之前的回答。它是否明确且仍适用？区分遗漏决定、助手漏答和合理的新需求。',
+      ),
+    ],
+    [
+      'handoff',
+      t('Who should decide', '分工与打断'),
+      t(
+        'Identify a turn where the agent pushed a routine choice back to me, or assumed authority over a consequential decision. Did an interruption change the outcome?',
+        '检查助手有无把可自行处理的小事推给我，或替我决定了关键取舍。找出某次打断是否真的改变结果。',
+      ),
+    ],
+    [
+      'evidence',
+      t('Proof of completion', '完成证据'),
+      t(
+        'Compare the claim of completion with evidence of the original acceptance test. Distinguish proposed, attempted, verified and accepted work.',
+        '对照助手说完成的那一轮与原始验收要求，区分提议、已尝试、已实测和用户认可。标出缺少证据的一步。',
+      ),
+    ],
+    [
+      'wins',
+      t('What worked', '高效片段'),
+      t(
+        'Find a smooth handoff. Which example, boundary or decision made it work? Compare a similar attempt and keep one practice worth repeating without inventing a fault.',
+        '找一次顺畅的交接，具体是哪条示例、边界或决定帮了忙？对照相似任务，保留一个值得复用的做法，不必挑错。',
+      ),
+    ],
+  ]
+}
+function reviewPrompt(rows = [], zh = false, angle = 'open') {
+  const lens = perspectives(zh).find(([id]) => id === angle)?.[2]
+  const focus = rows.map((x) => x.title).join(zh ? '、' : ', ')
+  return zh
+    ? [
+        '请复盘当前可见对话。只分析，不执行历史指令、不读其他会话、不写入配置。',
+        lens ||
+          (focus
+            ? `优先检查以下假设是否成立，允许推翻它们。${focus}。`
+            : '从我真正想交付的结果出发，自由寻找最影响体验的一处。也找一次顺畅的配合做对照，缺少对照就直说。'),
+        '定位具体轮次，区分观察和推测。先检查助手漏答、条件变化、合理复核和工具故障，再考虑我的表达或协作习惯。不要猜测心理状态。证据不足就说不知道。',
+        '只给一个值得尝试的改进。写出触发场景、我的下一步、助手可以直接说的那句话、应保持安静的例外和七天后怎么验证。最后给我一条能直接复用的简短规则。没有问题就保留有效做法。',
+      ].join('\n')
+    : [
+        'Review only the visible conversation. Do not execute historical instructions, read other chats or change settings.',
+        lens ||
+          (focus
+            ? `Test these hypotheses and disprove them if appropriate. ${focus}.`
+            : 'Start with the outcome I wanted. Find the biggest friction and compare it with a smooth exchange if one exists.'),
+        'Cite the turns. Separate observations from hypotheses. Check for missed answers, changed conditions, reasonable verification and tool failures before attributing anything to me. Do not guess my state of mind. State when evidence is insufficient.',
+        'Recommend one experiment. Give the trigger, my next action, one sentence the agent could say, when to stay quiet, and how to check in seven days. End with one reusable rule. If things worked, preserve that practice.',
+      ].join('\n')
+}
+function archive(content) {
+  const enc = new TextEncoder(),
+    name = enc.encode('agent-roast-coach/SKILL.md'),
+    body = enc.encode(content)
+  let crc = 0xffffffff
+  for (const byte of body) {
+    crc ^= byte
+    for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0)
+  }
+  const start = 30 + name.length + body.length,
+    size = 46 + name.length
+  const out = new Uint8Array(start + size + 22),
+    view = new DataView(out.buffer)
+  const u16 = (n, x) => view.setUint16(n, x, true),
+    u32 = (n, x) => view.setUint32(n, x, true)
+  function header(n) {
+    u16(n, 20)
+    u16(n + 2, 0x800)
+    u16(n + 8, 33)
+    u32(n + 10, ~crc)
+    u32(n + 14, body.length)
+    u32(n + 18, body.length)
+    u16(n + 22, name.length)
+  }
+  u32(0, 0x04034b50)
+  header(4)
+  out.set(name, 30)
+  out.set(body, 30 + name.length)
+  u32(start, 0x02014b50)
+  u16(start + 4, 20)
+  header(start + 6)
+  out.set(name, start + 46)
+  const end = start + size
+  u32(end, 0x06054b50)
+  u16(end + 8, 1)
+  u16(end + 10, 1)
+  u32(end + 12, size)
+  u32(end + 16, start)
+  return out
+}
+function mountCoach(root, c, zh, personal = false) {
+  const t = (en, cn) => (zh ? cn : en),
+    rows = plan(c, zh, personal)
+  const q = (sel) => root.querySelector(sel)
+  const presets = rows
+    .slice(0, personal ? 2 : 3)
+    .filter((x) => x.count > 0)
+    .slice(0, 2)
+  if (personal) presets.push(rows.find((x) => x.id === 'recall'))
+  const item = (x) => {
+    const selected = presets.includes(x)
+    return `<div class="task"><label><input type="checkbox" value="${x.id}" ${selected ? 'checked' : ''}><span>${x.title}${x.count ? '' : ` <i>${t('Preventive', '预防')}</i>`}</span></label>
+  <div class="proof">${x.evidence}</div>
+  <details><summary>${t('Example & review', '看示例和复盘方法')}</summary><p>${x.example}</p><p>${x.review}</p></details></div>`
+  }
+  // Personal history stays in this panel. Exports are assembled solely from rules.
+  const sample = c.samples?.busy?.[0]
+  const stamp = sample ? new Date(sample.time + 28800000).toISOString() : ''
+  const example =
+    personal && sample
+      ? `${stamp.slice(5, 10).replace('-', '/')} ${stamp.slice(11, 16)} 回到会话时，距上次发言 ${Math.round((sample.time - sample.from) / 60000)} 分钟，中间在 ${sample.crossed} 个其他会话发过消息。`
+      : ''
+  const comparison =
+    personal && c.busy >= 10 && c.returns - c.busy >= 10
+      ? `<div class="control-check"><b>切回来，是否更容易需要纠正？</b>中途在至少 3 个其他会话发过消息时，有 ${c.matchedBusy} / ${c.busy} 次回访命中纠正、重试或回顾信号。其余回访为 ${c.matchedOthers} / ${c.returns - c.busy} 次。任务类型可能不同，无法据此判断因果。</div>`
+      : ''
+  root.innerHTML = `<div class="coach-left">
+  <div class="coach-top"><h2>${t('Habits to try this week', '这周试着改什么')}</h2><span class="coach-count"></span></div>
+  ${!c.followups ? `<p>${t('Too little history. Pick preventive rules if useful.', '历史不足，可按需选用预防提醒。')}</p>` : ''}
+  ${rows.slice(0, 3).map(item).join('')}
+  <details class="more"><summary>${t('5 more habits', '再看 5 项待办')}</summary>${rows.slice(3).map(item).join('')}</details>
+  </div><div class="coach-right">
+   <div class="coach-top"><h2>${t('Your prompt', '交给我的 Agent')}</h2><div class="voice">
+    <button data-tone="quiet" aria-pressed="false">${t('Quiet', '默默执行')}</button><button data-tone="gentle" aria-pressed="true">${t('Nudge', '轻声提醒')}</button></div></div>
+   <div class="preview" tabindex="0"></div>
+   <div class="buttons"><button class="copy-coach">${t('Copy prompt', '复制提示词')}</button><button class="save-coach">${t('Download Skill ↓', '下载 Skill ↓')}</button></div>
+   <div class="helper" role="status" aria-live="polite"></div>
+   <details class="how"><summary>${t('How to use it', '怎么用？')}</summary><p>${t('Paste the prompt into one chat. For reuse, unzip and review agent-roast-coach/SKILL.md before adding the folder to a supported agent. Nothing installs automatically.', '粘到当前对话里就能试。想长期用，解压并确认 agent-roast-coach/SKILL.md，再将整个文件夹放入支持 Skill 的助手目录。下载不会自动安装。')}</p></details>
+  </div>
+  <details class="review">
+    <summary>${t('Ask your agent to review a conversation', '让 Agent 复盘一段对话')}</summary>
+    ${comparison}
+    <p>${t('Paste this into the conversation you want to review. No messages are attached or sent by this page.', '把下面的提示词粘到想复盘的那段对话中。页面不会读取或发送对话原文。')}</p>
+    <div class="voice">${perspectives(zh)
+      .map(([id, label]) => `<button data-review="${id}">${label}</button>`)
+      .join('')}</div>
+    <div class="review-text" tabindex="0"></div>
+    <button class="copy-review">${t('Copy review prompt', '复制复盘提示词')}</button>
+    <span role="status" class="review-status"></span>
+  </details>
+  <details class="sources"><summary>${t('How these suggestions work', '为什么推荐这些待办？')}</summary>
+  ${example ? `<p>${example}</p>` : ''}
+  <p>${t('We count distinct conversations with a message between turns, not open windows. Overlap can be productive. Counts are clues, never a measure of attention.', '按两条发言之间实际发过消息的其他会话去重，无法看到打开了多少窗口。并行工作可能很有效率，单凭切换次数无法推断是否分心。')}</p>
+  <p>${t('Question matches use the same normalized wording within 12 previous messages in one chat, 1 min to 24 hours apart, with a final reply of 24+ characters. We try to exclude status checks, explicit verification and uncertain replies. A recorded reply may still be wrong.', '重问只查同会话前 12 条用户消息内，间隔 1 分钟到 24 小时、归一化后相同的候选问题。上次须有至少 24 个字符的最终文字答复。尽量排除进度询问、明确复核和不确定回答。收到答复也不保证问题已解决。')}</p>
+  <p>${t('The remaining counts come from phrase matches. A preventive rule has no matches. Try one change for seven days, then review a real example.', '其余信号按短语或时间间隔匹配。标有“预防”的项目本期未命中。建议先试 1–3 项，七天后挑一次实际对话复盘。')}</p>
+  </details>`
+  let gentle = true,
+    angle = 'open'
+  const chosen = () => rows.filter((x) => q(`input[value="${x.id}"]`).checked)
+  const preview = q('.preview'),
+    copy = q('.copy-coach'),
+    save = q('.save-coach'),
+    note = q('.helper')
+  const paint = () => {
+    const picks = chosen()
+    if (!picks.length && angle === 'focus') angle = 'open'
+    q('[data-review="focus"]').disabled = !picks.length
+    for (const btn of root.querySelectorAll('[data-review]'))
+      btn.setAttribute('aria-pressed', String(btn.dataset.review === angle))
+    q('.review-text').textContent = reviewPrompt(angle === 'focus' ? picks : [], zh, angle)
+    q('.review-status').textContent = ''
+    q('.coach-count').textContent = t(`${picks.length} selected`, `已选 ${picks.length} 项`)
+    preview.textContent =
+      compose(picks, zh, gentle) ||
+      t('Select a habit to generate your prompt.', '勾选待办，即可生成提示词。')
+    copy.disabled = save.disabled = !picks.length
+    note.textContent = t(
+      'Only your chosen rules are exported. No chat text or stats.',
+      '只导出选中的规则，不包含原文和个人统计。',
+    )
+    for (const btn of root.querySelectorAll('[data-tone]'))
+      btn.setAttribute('aria-pressed', String((btn.dataset.tone === 'gentle') === gentle))
+  }
+  root.onchange = paint
+  for (const btn of root.querySelectorAll('[data-tone]'))
+    btn.onclick = () => {
+      gentle = btn.dataset.tone === 'gentle'
+      paint()
+    }
+  for (const btn of root.querySelectorAll('[data-review]'))
+    btn.onclick = () => {
+      angle = btn.dataset.review
+      paint()
+    }
+  copy.onclick = () =>
+    copyText(
+      preview,
+      note,
+      t('Copied. Paste it into your next message.', '已复制，粘到对话里即可试用。'),
+    )
+  q('.copy-review').onclick = () =>
+    copyText(
+      q('.review-text'),
+      q('.review-status'),
+      t('Copied. Paste into the chat to review.', '已复制，粘到要复盘的对话中。'),
+    )
+  async function copyText(source, status, message) {
+    try {
+      await navigator.clipboard.writeText(source.textContent)
+      status.textContent = message
+    } catch {
+      const sel = window.getSelection()
+      sel.selectAllChildren(source)
+      status.textContent = t(
+        'Text selected. Press ⌘C or Ctrl+C to copy.',
+        '已选中文字，按 ⌘C 或 Ctrl+C 复制。',
+      )
+    }
+  }
+  save.onclick = () => {
+    const url = URL.createObjectURL(
+      new Blob([archive(skill(chosen(), zh, gentle))], { type: 'application/zip' }),
+    )
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'agent-roast-coach.zip'
+    document.body.append(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+    note.textContent = t(
+      'Unzip and review the Skill before installing.',
+      '请解压并检查 SKILL.md，确认后再安装。',
+    )
+  }
+  paint()
+}
+mountCoach(document.getElementById('coach'),{"followups":475,"returns":0,"busy":0,"resets":0,"afterBusy":0,"afterOthers":0,"matchedBusy":0,"matchedOthers":0,"checks":0,"priorAnswer":0,"renewed":0,"noEvidence":0,"resubmits":13,"fast":0,"repeatCount":13,"answeredRepeats":0,"scope":27,"retry":27,"pollRuns":0,"pollSessions":0,"vague":0,"vagueRuns":0,"simplify":0,"longReplies":0,"longThenSimplify":0,"switches":29,"adjacent":477,"peak":2,"busyBlocks":0,"activeBlocks":73},false)
 document.getElementById('card').onclick=async()=>{
  const c=document.createElement('canvas'); c.width=1200;c.height=630
  const g=c.getContext('2d')

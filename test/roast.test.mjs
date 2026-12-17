@@ -127,3 +127,30 @@ test('demo is reproducible, independent of home and language', () => {
   assert.match(render(run, true), /合成演示/)
   assert.match(render(run), /Synthetic demo/)
 })
+
+test('CLI analysis joins only final Codex text with a previous prompt, exporting aggregate counts', async (t) => {
+  const { home, log } = sample(t)
+  const prompt = 'Where is the hidden sample panel?'
+  const answer = 'The temporary widget lives in the main demo sidebar.'
+  const ts = (secs) => new Date(now - secs * 1000).toISOString()
+  const reply = (phase) => ({
+    type: 'response_item',
+    payload: {
+      type: 'message',
+      role: 'assistant',
+      phase,
+      content: [{ type: 'output_text', text: answer }],
+    },
+  })
+  log('.codex/sessions/demo.jsonl', [
+    { ...cx(prompt), timestamp: ts(900) },
+    { ...reply('commentary'), timestamp: ts(880) },
+    { ...cx(prompt), timestamp: ts(800) },
+    { ...reply('final_answer'), timestamp: ts(790) },
+    { ...cx(prompt), timestamp: ts(600) },
+  ])
+  const r = await analyze({ home, now, days: 1 })
+  assert.deepEqual([r.coach.checks, r.coach.priorAnswer, r.coach.resubmits], [2, 1, 1])
+  assert.ok(!('samples' in r.coach))
+  assert.doesNotMatch(JSON.stringify(r) + render(r), /hidden sample panel|temporary widget|demo\.jsonl/)
+})

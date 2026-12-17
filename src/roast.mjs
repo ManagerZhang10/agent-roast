@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { totals, traits, response } from './coach.mjs'
 import { diagnostics, scan } from './io.mjs'
 
 const rules = [
@@ -47,7 +48,7 @@ export function event(row, agent) {
   return { message: text(row.message?.content) }
 }
 
-// Classify in memory. Retain a digest only for adjacent repetition checks.
+// Classify in memory. Use digests for local comparisons. Never export them.
 export function mark(message, previous) {
   if (!message || boilerplate.test(message)) return
   const norm = message
@@ -69,20 +70,26 @@ export async function analyze(options) {
     sessions = new Map()
   await scan(options, stats, (row, agent, id, time) => {
     const e = event(row, agent)
-    if (!e) return
+    const reply = response(row, agent)
+    if (!e && !reply) return
     const s = sessions.get(id) ?? { agent, events: [] },
       last = s.events.at(-1)
-    if (e.end) {
+    if (reply && last && !last.reply && time >= last.time) last.reply = { ...reply, time }
+    if (reply || e.end) {
       if (last && !last.end && time >= last.time) last.end = time
       return
     }
     const flag = mark(e.message, s.previous)
     if (!flag) return
     s.previous = flag.digest
-    s.events.push({ time, kind: flag.kind })
+    s.events.push({ time, kind: flag.kind, digest: flag.digest, ...traits(e.message) })
     sessions.set(id, s)
   })
-  return summarize([...sessions.values()], options.days, stats)
+  const selected = [...sessions.values()]
+  const coach = totals(selected)
+  // Public JSON has aggregate counts only, including when coaching is enabled.
+  delete coach.samples
+  return { ...summarize(selected, options.days, stats), coach }
 }
 
 const count = (a, key) => a.filter((x) => x.kind === key).length
@@ -167,5 +174,7 @@ export function demo() {
     })
     return { agent, events }
   })
-  return { ...summarize(sessions, 30, { ...diagnostics(), files: sessions.length }), demo: true }
+  const coach = totals(sessions)
+  delete coach.samples
+  return { ...summarize(sessions, 30, { ...diagnostics(), files: sessions.length }), coach, demo: true }
 }

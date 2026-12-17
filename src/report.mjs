@@ -1,3 +1,4 @@
+import { coachScript, coachStyle } from './workbench.mjs'
 export const pct = (a, b) => (b ? ((100 * a) / b).toFixed(1) + '%' : '—')
 export const duration = (n) => Math.floor(n / 60) + 'h ' + String(n % 60).padStart(2, '0') + 'm'
 const copy = {
@@ -98,16 +99,18 @@ details{margin-top:18px;border-top:1px solid #cfc6b9;padding:16px 0}summary{curs
 footer{padding-top:10px}
 @media(max-width:720px){main{padding:18px 15px}.grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr 84px}.big{display:block}.big p{font-size:14px}.metrics{grid-template-columns:1fr 1fr;gap:10px 0}.metrics div{padding:0 15px}.metrics div:nth-child(3){border:0}.meta{display:none}.line span{width:128px}article{padding:16px}.robot{align-self:start}header b{font-size:20px}}
 @media print{button{display:none}article,.metrics{break-inside:avoid}*{print-color-adjust:exact}}
+${coachStyle}
 </style><main><header><b>Agent Roast<i>✷</i></b><div class="flex"><span class="meta">${r.demo ? 'DEMO · ' : ''}${r.days} ${t('days', '天')} / ${t('local', '本地')}</span><button id="card">${t('Save share card ↓', '保存分享卡片 ↓')}</button></div></header>
 <div class="hero"><div><h1>${summary}</h1><div class="big"><strong>${rate}</strong><p>${t(`<b>${r.flags} of ${r.followups} follow-ups</b> looked like a correction or retry.`, `在 ${r.followups} 条后续消息中，<b>${r.flags} 条</b>像是在纠正或要求重试。`)}</p></div></div>${mascot}</div>
 <section class="metrics">${metrics.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</section>
+<section id="coach"></section>
 <section class="grid">
 <article><h3>01 / ${t('Why you stepped in', '纠正信号分布')}</h3>
 ${r.reasons.map((x) => `<div class="line"><span>${copy[x.id][zh ? 1 : 0]}</span><div class="track"><i style="width:${(100 * x.count) / (lead.count || 1)}%"></i></div><b>${x.count}</b></div>`).join('')}</article>
 <article><h3>02 / ${t('Signals by agent', '各助手的纠正信号')}</h3>
 ${r.byAgent.map((a) => `<div class="agent flex"><div><b>${a.agent === 'Claude' ? 'Claude Code' : 'Codex'}</b><div class="muted">${a.flags} / ${a.followups} ${t('follow-ups', '条后续消息')}</div></div><em>${pct(a.flags, a.followups)}</em></div>`).join('')}
 <p class="muted">${t('Different tasks and histories can skew the comparison.', '任务难度、记录覆盖范围都可能影响比较。')}</p></article>
-<article class="gold"><h3>03 / ${t('Try in AGENTS.md', '给 AGENTS.md 的建议')}</h3><b>${tag}</b><p>${advice}</p></article>
+<article class="gold"><h3>03 / ${t('One change to try', '下次可以这样做')}</h3><b>${tag}</b><p>${advice}</p></article>
 <article><h3>04 / ${t('Prompts by local hour', '本地时间的消息分布')}</h3><div class="chart">${r.hours.map((n, i) => `<i title="${i}h · ${n}" style="height:${(n * 100) / peak}%;${n === peak ? 'background:#f3522d' : ''}"></i>`).join('')}</div><div class="flex muted"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div></article>
 </section>
 <details><summary>${t('Most corrections by session · methodology', '纠正最多的会话 · 统计口径')}</summary>
@@ -116,6 +119,8 @@ ${r.hotspots.map((h) => `<p>#${h.number} · ${h.agent} · ${h.flags} / ${h.promp
 <p>${r.timedTurns} / ${r.prompts} ${t('turns timed', '轮有结束时间')} · ${r.stats.files} files · ${r.stats.excluded} excluded · ${r.stats.unreadable} unreadable · ${r.stats.malformed} malformed · ${r.stats.oversized} oversized</p></details>
 <footer>${r.demo ? t('Synthetic demo', '合成演示') + ' · ' : ''}${t('Heuristic signals. No conversation text in this report.', '启发式估算，报告不含对话原文。')} · github.com/ManagerZhang10/agent-roast</footer>
 <script>
+${coachScript}
+mountCoach(document.getElementById('coach'),${JSON.stringify(r.coach ?? {}).replaceAll('<', '\\u003c')},${zh})
 document.getElementById('card').onclick=async()=>{
  const c=document.createElement('canvas'); c.width=1200;c.height=630
  const g=c.getContext('2d')
