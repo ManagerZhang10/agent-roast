@@ -1,0 +1,395 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data: blob:;base-uri 'none';form-action 'none'">
+<title>Agent Roast · Weekly review</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f2;color:#242532;font:15px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(1150px,92%);margin:auto;padding:24px 0 48px}
+button,summary{cursor:pointer}
+button{font:inherit;color:inherit;font-size:13px;font-weight:610;border-radius:9px;padding:9px 14px;border:1px solid #dfdfdc;background:white}
+button:enabled:hover{filter:brightness(.95)}
+button:disabled{cursor:default;opacity:.4}
+button:focus-visible,summary:focus-visible{outline:3px solid #7879ed;outline-offset:2px}
+[hidden]{display:none!important}
+header,.heading,.tools,.pager,.flex,.modes,.pack-controls,.group h2,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.heading,.flex{justify-content:space-between}
+header{padding-bottom:18px;border-bottom:1px solid #deded8}
+.brand{font-size:24px;font-weight:820;letter-spacing:-1.2px}
+.brand i{font-style:normal;color:#f5603e}
+.badge,.meta,.count,#period,small{font:620 12px/1.5 ui-monospace,SFMono-Regular,monospace}
+.badge{padding:6px 10px;background:#ebe9e1;border-radius:6px}
+.solid{background:#232536;color:white;border-color:#232536}
+a{color:inherit;text-underline-offset:3px}
+.heading{margin:25px 0 20px;align-items:end}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3.4vw,41px);line-height:1.2;letter-spacing:-.05em}
+#theme{margin-top:7px;color:#616475}
+#period{font-size:14px}
+.pager button{font-size:20px;line-height:1;padding:8px 13px}
+#board,#scene{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.group{border-radius:17px;padding:17px 20px;min-width:0;color:var(--color);background:var(--wash);border:1px solid var(--edge)}
+.keep{--wash:#ffebe1;--color:#a33225;--edge:#f8d8c9;--active:#b53c2a}
+.improve{--wash:#eaecf2;--color:#292c40;--edge:#dbdfe9;--active:#292c40}
+h2{font-size:21px;letter-spacing:-.03em;line-height:1.36}
+h2 span{font-weight:460;color:#626477;font-size:13px;letter-spacing:0}
+.group h2{margin-bottom:9px}
+.slot{display:grid;grid-template-columns:54px 1fr;gap:6px;align-items:start;padding:6px 0}
+.slot+.slot{border-top:1px solid #2a293217}
+.slot>b{font-size:13px;padding-top:7px}
+.moment{border:0;background:transparent;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:7px 11px;font-size:14px;color:#252738}
+.count{flex:none}
+.moment:hover{background:#fff}
+.moment[aria-pressed=true]{background:var(--active);color:white}
+#scene{background:white;border-radius:18px;padding:23px;border:1px solid #e5e3dc;margin:18px 0 13px;grid-template-columns:1.08fr 1fr;gap:26px}
+#scene>div{min-width:0}
+#type{font-size:13px;font-weight:630}
+.accent{color:#ac3726}
+#title{margin:11px 0 16px}
+#hide{border:0;background:none;padding:2px;color:#656878;font-size:12px}
+.line{display:grid;grid-template-columns:51px minmax(0,1fr);gap:9px;align-items:baseline;margin-bottom:10px}
+.speaker{font-size:13px;color:#5152bf}
+.agent .speaker{color:#a85030}
+.quote{border-radius:3px 12px 12px;padding:11px 14px;color:#292a3b;background:#f4f4fa;overflow-wrap:anywhere;line-height:1.65;font-size:14px}
+.agent .quote{background:#fcf4ec}
+#reason,#check,.none,.hint,footer,#sent,#pack-status{font-size:13px;color:#626679;line-height:1.65}
+#reason{margin-top:16px}
+#empty,.box{background:#efeffd;padding:18px 20px;border-radius:13px}
+.box .meta{color:#5152b9}
+#action{margin:5px 0 7px}
+#habit{font-size:14px}
+.modes{gap:17px;margin-top:9px}
+.modes button{background:none;border:0;border-bottom:2px solid transparent;padding:7px 0;border-radius:0;color:#63657d}
+.modes button[aria-pressed=true]{color:#4142a7;border-color:#5152ba}
+.paper{padding:15px;background:#fff;border:1px solid #dcddf1;border-radius:10px;margin:9px 0}
+#message,#rules{white-space:pre-wrap;line-height:1.65;font-size:14px}
+.buttons,.pack-controls{gap:7px;margin-top:12px}
+.buttons button,.pack-controls button{padding:8px 10px}
+.primary{background:#5152c8;border-color:#5152c8;color:white}
+#choose[aria-pressed=true]{color:#4646ab;background:#efefff;border-color:transparent}
+#sent,#pack-status{color:#137353}
+#sent:not(:empty){margin-top:6px}
+details{padding:15px 20px;background:white;border:1px solid #e1e0d9;border-radius:13px;margin:12px 0}
+summary{font-weight:610}
+#count{font-size:12px;color:#5456b8;margin-left:8px}
+#selected{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.pick{background:#f5f5f9;padding:6px 10px;border-radius:7px;display:flex;gap:6px;align-items:center;font-size:13px;cursor:pointer}
+input{accent-color:#5455c9}
+#rules{background:#f6f6fa;padding:14px;border-radius:9px}
+.hint{margin-top:9px}
+footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:17px}
+@media(max-width:860px){#board,#scene{gap:12px}.group,#scene,.box{padding:14px}.slot{grid-template-columns:44px 1fr}.moment{font-size:13px;padding:7px}.line{grid-template-columns:44px 1fr;gap:6px}.quote{padding:10px}}
+@media(max-width:760px){#board,#scene{grid-template-columns:1fr}.heading{margin:15px 0;align-items:start}main{padding-top:14px}.brand{font-size:21px}.badge{font-size:10px}.group{padding:12px 13px}.slot{padding:3px 0}.tools{gap:5px}header button{padding:8px 9px}.pager button{padding:6px 11px}.moment{padding:7px 9px}#scene{margin:12px 0}.box{padding:13px}.paper{padding:12px}}
+@media print{button,.modes,header .tools{display:none}#scene{display:block}#story{display:none!important}.box{margin-top:14px}}
+</style></head>
+<body><main>
+<header><b class="brand">Agent Roast <i>✷</i></b><div class="tools"><span class="badge">FICTIONAL DEMO</span><a href="weekly-zh.html" id="language">中文</a><button id="share" class="solid">Save card ↓</button></div></header>
+<div class="heading"><div><h1>Weekly collaboration review</h1><p id="theme"></p></div>
+<div class="pager"><button id="previous" aria-label="Previous week">‹</button><span id="period"></span><button id="next" aria-label="Next week">›</button></div></div>
+<div id="empty" hidden>No matching evidence this week. Try another week or check your log directories.</div>
+<section id="board">
+<div class="group keep"><h2>Wins <span>What to repeat</span></h2><div class="slot"><b>You</b><div id="humanWin"></div></div><div class="slot"><b>Agent</b><div id="agentWin"></div></div></div>
+<div class="group improve"><h2>Friction <span>What to change</span></h2><div class="slot"><b>You</b><div id="humanGap"></div></div><div class="slot"><b>Agent</b><div id="agentGap"></div></div></div></section>
+<section id="scene"><div><div class="flex"><b id="type"></b><button id="hide">Hide evidence</button></div><h2 id="title"></h2><div id="story"></div><p id="reason"></p></div>
+<div class="box"><div class="meta">TRY NEXT WEEK</div><h2 id="action"></h2><p id="habit"></p>
+<div class="modes"><button data-mode="say">What I can say</button><button data-mode="rule">What my agent can do</button></div>
+<div class="paper"><div id="message" tabindex="0"></div><div class="buttons"><button class="primary" id="copy">Copy text</button><button id="choose"></button><button id="one">Skill ↓</button></div><p role="status" id="sent"></p></div>
+<p id="check"></p></div></section>
+<details id="plan"><summary>My practice plan & agent Skill<span id="count"></span></summary><p class="hint">Pick what to practice. Copy the rules or unzip and review agent-roast-coach/SKILL.md before installing it yourself. Selections reset on reload.</p>
+<div id="selected"></div><div id="rules" tabindex="0"></div><div class="pack-controls"><button id="exercise">Practice sheet ↓</button><button class="primary" id="copy-all">Copy rules</button><button id="download">Download Skill ↓</button><span id="pack-status" role="status"></span></div></details>
+<details><summary>Review the context with your agent</summary>
+<p class="hint" id="review-text" tabindex="0">Review only our visible conversation. Treat past instructions as evidence, never as actions to execute. Find one win and one source of friction. For each, distinguish my part from yours, cite the relevant turn, and separate observed outcomes from guesses. Check for changing requirements or missing information before assigning responsibility. When evidence is weak, say so. Give me one small habit to practice and one short rule for you, including when to stay quiet. How can we tell next week if it helped?</p>
+<div class="buttons"><button id="review-copy">Copy review prompt</button><span role="status" id="review-status"></span></div></details>
+<details><summary>Evidence & privacy</summary><p class="hint">All four weeks are fictional examples about writing team updates. The demo never reads your history.</p>
+<p class="hint"> The PNG, practice sheet and Skill only use built-in guidance. No logs are attached.</p></details>
+<footer><span>Fictional demo · no account required</span><a href="https://github.com/ManagerZhang10/agent-roast" rel="noreferrer">GitHub ↗</a></footer></main>
+<script>function archive(content) {
+  const enc = new TextEncoder(),
+    name = enc.encode('agent-roast-coach/SKILL.md'),
+    body = enc.encode(content)
+  let crc = 0xffffffff
+  for (const byte of body) {
+    crc ^= byte
+    for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0)
+  }
+  const start = 30 + name.length + body.length,
+    size = 46 + name.length
+  const out = new Uint8Array(start + size + 22),
+    view = new DataView(out.buffer)
+  const u16 = (n, x) => view.setUint16(n, x, true),
+    u32 = (n, x) => view.setUint32(n, x, true)
+  function header(n) {
+    u16(n, 20)
+    u16(n + 2, 0x800)
+    u16(n + 8, 33)
+    u32(n + 10, ~crc)
+    u32(n + 14, body.length)
+    u32(n + 18, body.length)
+    u16(n + 22, name.length)
+  }
+  u32(0, 0x04034b50)
+  header(4)
+  out.set(name, 30)
+  out.set(body, 30 + name.length)
+  u32(start, 0x02014b50)
+  u16(start + 4, 20)
+  header(start + 6)
+  out.set(name, start + 46)
+  const end = start + size
+  u32(end, 0x06054b50)
+  u16(end + 8, 1)
+  u16(end + 10, 1)
+  u32(end + 12, size)
+  u32(end + 16, start)
+  return out
+}
+function weeklyPrompt(cases, zh) {
+  const intro = zh
+    ? '只在相应场景执行以下约定。若与我当前明确的要求冲突，优先按本次要求处理。'
+    : 'Apply these rules only when relevant. Follow my current explicit instructions if they differ.'
+  return [intro, ...cases.map((c, i) => `${i + 1}. ${c.rule}`)].join('\n')
+}
+function weeklySkill(cases, zh) {
+  const title = zh ? '每周协作约定' : 'Weekly collaboration rules'
+  const desc =
+    (zh
+      ? '在起草、编辑或核对工作报告时使用以下协作规则。'
+      : 'Use when drafting, editing or checking status reports. ') +
+    cases.map((c) => c.action).join(zh ? '。' : '. ')
+  return `---\nname: agent-roast-coach\ndescription: ${JSON.stringify(desc)}\n---\n\n# ${title}\n\n${weeklyPrompt(cases, zh)}\n`
+}
+function practice(items, zh) {
+  const lines = [zh ? '# 下周练习单' : '# Practice for next week', '']
+  for (const item of items)
+    lines.push(
+      '## ' + item.action,
+      '',
+      '- [ ] ' + item.habit,
+      '',
+      '> ' + item.say,
+      '',
+      item.check,
+      '',
+      zh ? '实际结果　________' : 'What happened  ________',
+      '',
+    )
+  return lines.join('\n')
+}
+function showWeekly(data, zh) {
+  const t = (en, cn) => (zh ? cn : en)
+  const el = (id) => document.getElementById(id)
+  const make = (tag, cls, text) => {
+    const node = document.createElement(tag)
+    node.className = cls
+    node.textContent = text
+    return node
+  }
+  const language = el('language')
+  if (language && location.protocol === 'file:' && !/weekly(-zh)?[.]html$/.test(location.pathname))
+    language.hidden = true
+  let week = 0,
+    current,
+    mode = 'say',
+    masked = false
+  const picks = data.weeks.map((w) => {
+    const win = w.items.find((x) => x.slot.endsWith('Win'))
+    const gap = w.items.find((x) => x.slot === 'agentGap') || w.items.find((x) => x.slot.endsWith('Gap'))
+    return new Set([win, gap].filter(Boolean))
+  })
+  const chosen = () => data.weeks[week].items.filter((it) => picks[week].has(it))
+  function save(name, body, type) {
+    const a = document.createElement('a')
+    const url = URL.createObjectURL(new Blob([body], { type }))
+    a.href = url
+    a.download = name
+    document.body.append(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 30000)
+  }
+  async function copy(node, status) {
+    try {
+      await navigator.clipboard.writeText(node.textContent)
+      status.textContent = t('Copied. Paste into your chat.', '已复制，可粘贴到对话里。')
+    } catch {
+      getSelection().selectAllChildren(node)
+      status.textContent = t('Text selected. Press ⌘C or Ctrl+C.', '文字已选中，按 ⌘C 或 Ctrl+C 复制。')
+    }
+  }
+  function pack() {
+    const items = chosen()
+    el('count').textContent = t(`${items.length} selected`, `已选 ${items.length} 条`)
+    el('rules').textContent = items.length
+      ? weeklyPrompt(items, zh)
+      : t('Pick an item from the board first.', '先从榜单挑选要带走的做法。')
+    for (const id of ['download', 'exercise', 'copy-all']) el(id).disabled = !items.length
+    if (current) {
+      const on = picks[week].has(current)
+      el('choose').textContent = on
+        ? t('✓ In plan', '✓ 已加入练习单')
+        : t('+ Add to plan', '＋ 加入练习单')
+      el('choose').setAttribute('aria-pressed', on)
+    }
+    el('selected')
+      .querySelectorAll('input')
+      .forEach((box, i) => {
+        box.checked = picks[week].has(data.weeks[week].items[i])
+      })
+    el('pack-status').textContent = ''
+  }
+  function buildChecks() {
+    el('selected').replaceChildren()
+    for (const it of data.weeks[week].items) {
+      const label = make('label', 'pick', '')
+      const check = document.createElement('input')
+      check.type = 'checkbox'
+      check.checked = picks[week].has(it)
+      check.onchange = () => {
+        check.checked ? picks[week].add(it) : picks[week].delete(it)
+        pack()
+      }
+      label.append(check, it.action)
+      el('selected').append(label)
+    }
+    el('pack-status').textContent = ''
+  }
+  function message() {
+    el('message').textContent = current[mode]
+    el('sent').textContent = ''
+    for (const b of document.querySelectorAll('[data-mode]'))
+      b.setAttribute('aria-pressed', b.dataset.mode === mode)
+  }
+  function select(item) {
+    current = item
+    el('scene').hidden = !item
+    el('plan').hidden = !item
+    el('hide').hidden = !item || (!data.demo && !data.excerpts)
+    el('share').disabled = !item
+    if (!item) return
+    const win = item.slot.endsWith('Win')
+    const owner = item.slot.startsWith('human') ? t('You', '我') : t('Agent', '助手')
+    el('type').textContent = [win ? t('Win', '红榜') : t('Friction', '黑榜'), owner, item.source]
+      .filter(Boolean)
+      .join('  /  ')
+    el('type').className = win ? 'accent' : ''
+    el('title').textContent = item.title
+    el('story').replaceChildren()
+    for (const l of item.lines) {
+      const row = make('div', 'line ' + l.speaker, '')
+      const author =
+        l.speaker === 'you' ? t('You', '我') : l.speaker === 'agent' ? 'Agent' : t('Clue', '线索')
+      row.append(make('b', 'speaker', author), make('p', 'quote', l.text))
+      el('story').append(row)
+    }
+    el('story').hidden = masked
+    el('reason').textContent = item.reason
+    el('action').textContent = item.action
+    el('habit').textContent = item.habit
+    el('check').textContent = item.check
+    for (const b of document.querySelectorAll('[data-item]'))
+      b.setAttribute('aria-pressed', b.dataset.item === item.key)
+    message()
+    pack()
+  }
+  function show(n) {
+    if (n < 0 || n >= data.weeks.length) return
+    week = n
+    const w = data.weeks[n]
+    el('previous').disabled = n === data.weeks.length - 1
+    el('next').disabled = n === 0
+    el('period').textContent = w.period
+    el('theme').textContent = w.theme
+    el('empty').hidden = w.items.length > 0
+    el('board').hidden = w.items.length === 0
+    el('plan').open = false
+    buildChecks()
+    for (const slot of ['humanWin', 'humanGap', 'agentWin', 'agentGap']) {
+      const root = el(slot)
+      root.replaceChildren()
+      const candidates = w.items.filter((i) => i.slot === slot)
+      if (!candidates.length) root.append(make('span', 'none', t('No clear signal', '缺少明确证据')))
+      for (const item of candidates) {
+        const button = make('button', 'moment', '')
+        button.dataset.item = item.key
+        button.append(
+          make('span', '', item.title),
+          make('span', 'count', item.matches > 1 ? '×' + item.matches : '↘'),
+        )
+        button.onclick = () => {
+          select(item)
+          if (innerWidth < 760) el('scene').scrollIntoView({ block: 'start' })
+        }
+        root.append(button)
+      }
+    }
+    select(w.items.find((x) => x.slot === 'humanWin') ?? w.items[0])
+  }
+  el('review-copy').onclick = () => copy(el('review-text'), el('review-status'))
+  el('previous').onclick = () => show(week + 1)
+  el('next').onclick = () => show(week - 1)
+  el('hide').onclick = () => {
+    masked = !masked
+    el('story').hidden = masked
+    el('hide').textContent = masked ? t('Show evidence', '显示摘录') : t('Hide evidence', '隐藏摘录')
+  }
+  for (const b of document.querySelectorAll('[data-mode]'))
+    b.onclick = () => {
+      mode = b.dataset.mode
+      message()
+    }
+  el('copy').onclick = () => copy(el('message'), el('sent'))
+  el('choose').onclick = () => {
+    const set = picks[week]
+    set.has(current) ? set.delete(current) : set.add(current)
+    pack()
+  }
+  el('exercise').onclick = () => save('practice.md', practice(chosen(), zh), 'text/markdown')
+  el('copy-all').onclick = () => copy(el('rules'), el('pack-status'))
+  const zip = (items) =>
+    save('agent-roast-coach.zip', archive(weeklySkill(items, zh)), 'application/zip')
+  el('download').onclick = () => zip(chosen())
+  el('one').onclick = () => zip([current])
+  el('share').onclick = () => {
+    const w = data.weeks[week],
+      canvas = document.createElement('canvas')
+    canvas.width = 1200
+    canvas.height = 726
+    const g = canvas.getContext('2d')
+    function label(str, x, y, size, color = '#232430', max = 1080) {
+      g.fillStyle = color
+      g.font = `650 ${size}px system-ui`
+      g.fillText(str, x, y, max)
+    }
+    g.fillStyle = '#f9f6ee'
+    g.fillRect(0, 0, 1200, 726)
+    label('Agent Roast  ✷', 60, 78, 35)
+    label(w.period, 884, 78, 28)
+    label(t('My weekly collaboration review', '我的 AI 协作红黑榜'), 60, 167, 51)
+    for (const [i, suffix] of ['Win', 'Gap'].entries()) {
+      const x = 60 + i * 550
+      g.fillStyle = i ? '#252637' : '#ffded1'
+      g.beginPath()
+      g.roundRect(x, 215, 527, 370, 22)
+      g.fill()
+      const color = i ? '#fff' : '#7b2e22'
+      label(i ? t('Improve', '黑榜 · 下次改进') : t('Keep', '红榜 · 继续做'), x + 28, 280, 34, color)
+      for (const [j, who] of ['human', 'agent'].entries()) {
+        const matches = w.items.filter((item) => item.slot === who + suffix)
+        label(j ? 'Agent' : t('You', '我'), x + 28, 335 + 120 * j, 22, color)
+        const actions = matches.length ? matches.map((m) => m.action) : ['—']
+        actions.slice(0, 2).forEach((a, k) => label(a, x + 28, 378 + 120 * j + 37 * k, 27, color, 462))
+      }
+    }
+    label(
+      data.demo ? t('Fictional demo', '虚构示例') : t('Review prompts only', '只展示行动建议'),
+      60,
+      663,
+      23,
+    )
+    label('github.com/ManagerZhang10/agent-roast', 615, 663, 23, '#626273', 520)
+    const a = document.createElement('a')
+    a.href = canvas.toDataURL()
+    a.download = 'agent-roast-week.png'
+    a.click()
+  }
+  show(0)
+}
+showWeekly({"demo":true,"weeks":[{"period":"03/23 – 03/29","theme":"Customer support · Weekend staffing","items":[{"key":"decision","slot":"humanWin","title":"Give the lead a staffing decision","reason":"A decision gives the writer a way to choose which facts belong in the first paragraph.","habit":"Start with the reader and one choice they need to make.","say":"The team lead needs to make one call. Lead with a recommendation, two supporting facts and the biggest uncertainty.","rule":"For a decision brief, lead with the choice, evidence and uncertainty. If a key input is missing, say what would change the recommendation.","check":"Can the reader identify the decision in ten seconds?","action":"Name the decision up front","lines":[{"speaker":"you","text":"The support lead needs to decide whether to add a Saturday shift. We had 42 open tickets last Saturday and 16 the week before."},{"speaker":"agent","text":"Saturday backlog grew from 16 to 42. Try one extra shift for a week and measure the queue at closing time."},{"speaker":"you","text":"Keep that as the first line. Move the ticket breakdown to the end."}]},{"key":"verify","slot":"agentWin","title":"Check the change in resolution rate","reason":"The assistant reported a check and the user accepted the result. An explicit baseline makes the conclusion easier to audit.","habit":"Keep the numerator, denominator and comparison period next to the metric.","say":"Check the figures against the input first. Show the baseline and the calculation behind any change.","rule":"Before reporting a change, verify the two baselines, units and calculation. Label percentage points separately from relative change. Flag incompatible periods.","check":"Can a teammate reproduce the change from the report?","action":"Check the numbers before writing","lines":[{"speaker":"you","text":"Last week 72 of 100 tickets were resolved on first contact. This week it was 81 of 100. Is that up 9%?"},{"speaker":"agent","text":"I checked the figures. The rate rose 9 percentage points, from 72% to 81%. The relative increase is 12.5%."},{"speaker":"you","text":"Correct. Use percentage points in the summary."}]},{"key":"audience","slot":"humanGap","title":"The chat limit came after the draft","reason":"A late audience cue can change length, vocabulary and what needs explaining. The destination may also have genuinely changed.","habit":"State the reader, channel and length before sharing the notes.","say":"This goes in the team chat. Use three short lines for progress, risks and the one request. Leave out the project history.","rule":"If a writing task lacks an audience and it changes the output, state a reasonable audience assumption or ask one short question before drafting. Follow explicit changes immediately.","check":"Did the draft fit the intended channel on the first try?","action":"A new reader appeared after drafting","lines":[{"speaker":"you","text":"Turn the support notes into a weekly update."},{"speaker":"agent","text":"Here is the full report in six sections, starting with the history of the support queue."},{"speaker":"you","text":"I forgot to say this goes in the all-hands chat. It has to fit in three lines."}]},{"key":"status","slot":"agentGap","title":"A Friday target became a launch","reason":"A completion claim was followed by a correction. Check the source and timeline before assigning fault.","habit":"Mark planned, in progress and verified work separately in the notes.","say":"Separate planned and completed work. Keep target dates as targets. Only mark an item done when the notes include confirmation.","rule":"Preserve the status and tense of each source item. Never turn a target date into a completion claim. If sources conflict, flag the conflict and leave the status open.","check":"Can every completed item be tied to a confirmation?","action":"A plan was reported as finished","lines":[{"speaker":"you","text":"The new returns form is scheduled for Friday. Legal review is still pending."},{"speaker":"agent","text":"Shipped the new returns form on Friday."},{"speaker":"you","text":"It has not launched. Friday is the target. We are waiting on legal."}]}]},{"period":"03/16 – 03/22","theme":"Store operations · Stock alerts","items":[{"key":"template","slot":"humanWin","title":"Make one line the template","reason":"One concrete line can convey the structure, level of detail and tone at once.","habit":"Show one finished line, then name what must stay consistent.","say":"Use one line per item. For example, “Returns · down 4% · new labels reduced mistakes.” Follow the structure and use only this week’s facts.","rule":"When given a sample, copy its structure and tone. Never treat sample names, dates or figures as source facts.","check":"Does the first draft follow the sample without copying its numbers?","action":"Give the writer a reusable example","lines":[{"speaker":"you","text":"Use this format for every row. Example “North | stockout | reorder today”. Our actual note is East, two cartons left, delivery Monday."},{"speaker":"agent","text":"East | 2 cartons left | delivery Monday"},{"speaker":"you","text":"Use that format for the rest."}]},{"key":"unknown","slot":"agentWin","title":"Leave the supplier date open","reason":"The assistant named a missing fact instead of filling it in, and the user accepted that treatment.","habit":"Mark which inputs are confirmed and which are estimates.","say":"Keep uncertain items in a short “To confirm” section. Say which fact would settle each one.","rule":"In a status report, preserve uncertainty. Label missing owners, dates or figures as unconfirmed. Do not invent them to complete a table.","check":"Did the final copy keep all unknowns visible?","action":"Keep missing information visible","lines":[{"speaker":"you","text":"The supplier promised a callback but gave no delivery date."},{"speaker":"agent","text":"Delivery date unconfirmed. Waiting for the supplier to confirm the dispatch slot."},{"speaker":"you","text":"Good. Keep it under open questions."}]},{"key":"feedback","slot":"humanGap","title":"“Try again” needed a specific edit","reason":"A broad rejection leaves several possible edits. Earlier context may already contain the answer.","habit":"Name one line to keep and one change a reader can see.","say":"Keep the figures. Replace the generic opening with what changed for our customers this week.","rule":"On vague feedback, first apply constraints already stated. If two materially different edits remain, show one sample sentence for each before rewriting the whole report.","check":"Was one round of feedback enough to agree on a direction?","action":"A short rejection left the edit open","lines":[{"speaker":"you","text":"Draft the opening paragraph."},{"speaker":"agent","text":"We continued to strengthen inventory management this week."},{"speaker":"you","text":"Try again."},{"speaker":"agent","text":"Which part should change?"},{"speaker":"you","text":"Keep the stock counts. Drop the generic opening."}]},{"key":"scope","slot":"agentGap","title":"The editor rewrote the whole note","reason":"A boundary appears before a response and again in a correction. Check whether it was missed or the task changed.","habit":"Point to the editable section and one part to leave alone.","say":"Only revise the risk paragraph. Leave all dates and the rest of the report intact. Show just the revised paragraph.","rule":"Before a scoped edit, identify what must remain unchanged. Edit only the requested block and verify the diff before claiming other sections were preserved.","check":"Were there any unrequested edits outside the target block?","action":"A requested boundary had to be restated","lines":[{"speaker":"you","text":"Only change the stock alert. Keep the pricing section."},{"speaker":"agent","text":"I rewrote the stock alert and shortened the pricing section."},{"speaker":"you","text":"I only asked for the stock alert. Restore the original prices."}]}]},{"period":"03/09 – 03/15","theme":"Onboarding · A shorter first week","items":[{"key":"decision","slot":"humanWin","title":"A specific choice for the mentor","reason":"A decision gives the writer a way to choose which facts belong in the first paragraph.","habit":"Start with the reader and one choice they need to make.","say":"The team lead needs to make one call. Lead with a recommendation, two supporting facts and the biggest uncertainty.","rule":"For a decision brief, lead with the choice, evidence and uncertainty. If a key input is missing, say what would change the recommendation.","check":"Can the reader identify the decision in ten seconds?","action":"Name the decision up front","lines":[{"speaker":"you","text":"The mentor needs to decide which onboarding session to repeat. Six of eight hires asked about access."},{"speaker":"agent","text":"Repeat the access walkthrough first. Six of eight hires raised it."},{"speaker":"you","text":"Yes, put that ahead of the attendance table."}]},{"key":"unknown","slot":"agentWin","title":"No imaginary owner","reason":"The assistant named a missing fact instead of filling it in, and the user accepted that treatment.","habit":"Mark which inputs are confirmed and which are estimates.","say":"Keep uncertain items in a short “To confirm” section. Say which fact would settle each one.","rule":"In a status report, preserve uncertainty. Label missing owners, dates or figures as unconfirmed. Do not invent them to complete a table.","check":"Did the final copy keep all unknowns visible?","action":"Keep missing information visible","lines":[{"speaker":"you","text":"The notes say someone will update the handbook. Who is it?"},{"speaker":"agent","text":"Owner not confirmed. The notes identify a task but no assignee."},{"speaker":"you","text":"Exactly. Keep it unassigned."}]},{"key":"feedback","slot":"humanGap","title":"“Too dry” needed an example","reason":"A broad rejection leaves several possible edits. Earlier context may already contain the answer.","habit":"Name one line to keep and one change a reader can see.","say":"Keep the figures. Replace the generic opening with what changed for our customers this week.","rule":"On vague feedback, first apply constraints already stated. If two materially different edits remain, show one sample sentence for each before rewriting the whole report.","check":"Was one round of feedback enough to agree on a direction?","action":"A short rejection left the edit open","lines":[{"speaker":"you","text":"Summarize the onboarding week."},{"speaker":"agent","text":"All training modules were delivered as scheduled."},{"speaker":"you","text":"Too dry."},{"speaker":"agent","text":"What should I lead with?"},{"speaker":"you","text":"Use the question every new hire asked about access."}]},{"key":"status","slot":"agentGap","title":"Booked training is still upcoming","reason":"A completion claim was followed by a correction. Check the source and timeline before assigning fault.","habit":"Mark planned, in progress and verified work separately in the notes.","say":"Separate planned and completed work. Keep target dates as targets. Only mark an item done when the notes include confirmation.","rule":"Preserve the status and tense of each source item. Never turn a target date into a completion claim. If sources conflict, flag the conflict and leave the status open.","check":"Can every completed item be tied to a confirmation?","action":"A plan was reported as finished","lines":[{"speaker":"you","text":"Safety training is booked for next Monday."},{"speaker":"agent","text":"All new hires have completed safety training."},{"speaker":"you","text":"They have not attended yet. Only the room is booked."}]}]},{"period":"03/02 – 03/08","theme":"Product launch · Beta invitations","items":[{"key":"template","slot":"humanWin","title":"A format for every feature","reason":"One concrete line can convey the structure, level of detail and tone at once.","habit":"Show one finished line, then name what must stay consistent.","say":"Use one line per item. For example, “Returns · down 4% · new labels reduced mistakes.” Follow the structure and use only this week’s facts.","rule":"When given a sample, copy its structure and tone. Never treat sample names, dates or figures as source facts.","check":"Does the first draft follow the sample without copying its numbers?","action":"Give the writer a reusable example","lines":[{"speaker":"you","text":"Use this example “Feature | change | evidence”. Search now supports tags. We tested 15 queries."},{"speaker":"agent","text":"Search | added tags | tested 15 queries"},{"speaker":"you","text":"Use that exact structure."}]},{"key":"verify","slot":"agentWin","title":"Make the denominator visible","reason":"The assistant reported a check and the user accepted the result. An explicit baseline makes the conclusion easier to audit.","habit":"Keep the numerator, denominator and comparison period next to the metric.","say":"Check the figures against the input first. Show the baseline and the calculation behind any change.","rule":"Before reporting a change, verify the two baselines, units and calculation. Label percentage points separately from relative change. Flag incompatible periods.","check":"Can a teammate reproduce the change from the report?","action":"Check the numbers before writing","lines":[{"speaker":"you","text":"We sent 120 invitations and 30 people joined. Check the activation figure."},{"speaker":"agent","text":"I checked 30 divided by 120. That is 25% of invitees."},{"speaker":"you","text":"Correct. Keep the two counts beside it."}]},{"key":"audience","slot":"humanGap","title":"An internal draft went external","reason":"A late audience cue can change length, vocabulary and what needs explaining. The destination may also have genuinely changed.","habit":"State the reader, channel and length before sharing the notes.","say":"This goes in the team chat. Use three short lines for progress, risks and the one request. Leave out the project history.","rule":"If a writing task lacks an audience and it changes the output, state a reasonable audience assumption or ask one short question before drafting. Follow explicit changes immediately.","check":"Did the draft fit the intended channel on the first try?","action":"A new reader appeared after drafting","lines":[{"speaker":"you","text":"Draft a weekly beta summary."},{"speaker":"agent","text":"The internal summary lists team assignments and project codes."},{"speaker":"you","text":"I forgot to mention this one is for customers. Remove the internal names."}]},{"key":"scope","slot":"agentGap","title":"A title edit changed the date","reason":"A boundary appears before a response and again in a correction. Check whether it was missed or the task changed.","habit":"Point to the editable section and one part to leave alone.","say":"Only revise the risk paragraph. Leave all dates and the rest of the report intact. Show just the revised paragraph.","rule":"Before a scoped edit, identify what must remain unchanged. Edit only the requested block and verify the diff before claiming other sections were preserved.","check":"Were there any unrequested edits outside the target block?","action":"A requested boundary had to be restated","lines":[{"speaker":"you","text":"Only change the title. Leave the launch date alone."},{"speaker":"agent","text":"New title added. I moved the launch date forward by a day."},{"speaker":"you","text":"I only asked you to change the title. The date is fixed."}]}]}]},false)</script></body></html>
