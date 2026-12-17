@@ -1,0 +1,31 @@
+{
+  "name": "@managerzhang10/agent-roast",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "agent-roast": "./cli.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node cli.mjs --demo --html docs/demo.html --force"
+  },
+  "files": [
+    "cli.mjs",
+    "src/",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "license": "MIT",
+  "repository": "github:ManagerZhang10/agent-roast",
+  "description": "How often do you have to correct your coding agent? Local Claude Code and Codex reports with a shareable PNG.",
+  "keywords": [
+    "codex",
+    "claude-code",
+    "cli",
+    "local-first",
+    "analytics"
+  ]
+}

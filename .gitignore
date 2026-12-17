@@ -1,0 +1,13 @@
+node_modules/
+*.tgz
+*.log
+.env*
+.DS_Store
+*.local.*
+coverage/
+*.html
+*.png
+!docs/demo.png
+!docs/demo.html
+.agents/
+.claude/
